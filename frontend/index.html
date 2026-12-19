@@ -1,70 +1,149 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ShopEase chatbot evaluation demo</title>
+<title>ShopEase Eval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--b:#e5e7eb;--m:#6b7280;--f:#b91c1c;--r:#b45309;--p:#15803d}
-*{box-sizing:border-box}body{font:14px/1.5 system-ui,sans-serif;margin:0;color:#111;background:#fafafa}
-header{padding:14px 20px;background:#111;color:#fff}header h1{margin:0;font-size:17px}header p{margin:2px 0 0;color:#bbb;font-size:12px}
-main{display:grid;grid-template-columns:260px 1fr 380px;gap:14px;padding:14px;height:calc(100vh - 66px)}
-section{background:#fff;border:1px solid var(--b);border-radius:8px;overflow:auto;padding:10px}
-h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;color:var(--m)}
-.item{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
-.item:hover,.item.sel{background:#f3f4f6}.tag{font-size:11px;padding:1px 6px;border-radius:9px;color:#fff;white-space:nowrap}
-.FAIL{background:var(--f)}.REVIEW{background:var(--r)}.PASS{background:var(--p)}
-.msg{margin:6px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--b);white-space:pre-wrap;word-break:break-word}
-.user{background:#eff6ff}.assistant{background:#fff}.tool{background:#f9fafb;font:12px ui-monospace,monospace}
-.hl{outline:2px solid var(--f)}.hlr{outline:2px solid var(--r)}.role{font-size:11px;color:var(--m);margin-bottom:2px}
-.fnd{border:1px solid var(--b);border-left:4px solid var(--f);border-radius:6px;padding:8px;margin:8px 0;cursor:pointer}
-.fnd.review{border-left-color:var(--r)}.fnd b{font-size:12px}
-textarea{width:100%;height:110px;font:12px ui-monospace,monospace}button{padding:6px 12px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer}
-.muted{color:var(--m);font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--b);padding:3px 6px;text-align:left}
-@media(max-width:1000px){main{grid-template-columns:1fr;height:auto}}
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#0f1115;--mut:#6b7280;--g:#1f6b52;--gd:#175440;--fail:#b91c1c;--rev:#b45309;--ok:#15803d;--r:16px;--p:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.m{color:var(--mut);font-size:13px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--p)}
+nav{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--g);font-weight:700}
+.brand b{display:block;font-size:16px;line-height:1.15}.brand b span{color:var(--g)}.brand .mono{color:var(--g);font-size:10px}
+nav a.gh{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+.hero{padding:44px 0 24px}.hero h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}.hero p{margin:0;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:var(--p)}
+.stat{padding:18px var(--p);border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.stat small{color:var(--mut);display:block;font-size:13px}.stat b{font-size:26px;letter-spacing:-.02em;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 var(--p);border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:10px}
+#status{color:var(--mut);display:flex;align-items:center;gap:8px}#status i{width:8px;height:8px;border-radius:50%;background:#9ca3af}
+#status.on i{background:var(--ok)}#status.off i{background:var(--fail)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:var(--p) var(--p) 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;font:500 13.5px Inter;cursor:pointer;color:var(--ink);display:inline-flex;gap:8px;align-items:center;height:38px}
+.chip:hover{border-color:var(--g)}.chip small{color:var(--fail);font-size:11.5px;font-weight:600}
+.sel{border:1px solid var(--line);border-radius:999px;padding:0 14px;font:500 13.5px Inter;background:#fff;height:38px;color:var(--ink)}
+.ask{display:flex;gap:12px;padding:var(--p)}
+.ask input{flex:1;min-width:0;height:48px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 22px;font:15px Inter;outline:none}
+.ask input:focus{border-color:var(--g);background:#fff}
+.go{height:48px;background:var(--g);color:#fff;border:0;border-radius:999px;padding:0 26px;font:600 15px Inter;cursor:pointer;white-space:nowrap}
+.go:hover{background:var(--gd)}.go:disabled{opacity:.6;cursor:default}.go.sm{height:38px;padding:0 20px;font-size:14px}
+.res{display:none;margin-top:var(--p);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--p);align-items:start}.res.show{display:grid}
+.col{display:flex;flex-direction:column;gap:var(--p)}
+.panel{padding:var(--p)}.panel h3{margin:0 0 14px;color:var(--mut);font-weight:500}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.verdict{display:inline-block;border-radius:999px;padding:1px 10px;color:#fff;font-size:12px;font-weight:600;line-height:1.6}
+.FAIL{background:var(--fail)}.REVIEW{background:var(--rev)}.PASS{background:var(--ok)}.NA{background:#9ca3af}
+.tr{max-height:640px;overflow:auto;padding-right:4px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:10px 14px;border-radius:14px;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:14px;max-width:90%;align-self:flex-start}
+.msg.user{background:#eef6f2;border-color:#d4e8de;align-self:flex-end}.msg.tool{background:var(--bg);font:12px "JetBrains Mono",monospace;max-width:100%;align-self:stretch}
+.role{font-size:10.5px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
+.hl{outline:2px solid var(--fail)}.hlr{outline:2px solid var(--rev)}
+.fnd{border:1px solid var(--line);border-left:4px solid var(--fail);border-radius:12px;padding:12px 14px}
+.fnd+.fnd{margin-top:10px}.fnd.review{border-left-color:var(--rev)}.fnd.pass{border-left-color:var(--ok)}.fnd.na{border-left-color:#9ca3af}.fnd[data-k]{cursor:pointer}
+.fnd b{font-size:13px}.fnd p{margin:4px 0 2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
+details{margin:var(--p) 0 48px}summary{cursor:pointer;padding:18px var(--p);font-weight:600}
+#gate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(246,247,249,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#gate.show{display:flex}
+.gbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 32px;box-shadow:0 10px 40px rgba(16,24,40,.12);max-width:380px;width:calc(100% - 40px)}
+.gst{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;margin-bottom:6px}
+.gdot{width:14px;height:14px;border-radius:50%;background:var(--fail);flex:none}.gdot.wait{background:var(--rev);animation:pulse 1s infinite}.gdot.ok{background:var(--ok)}
+@keyframes pulse{50%{opacity:.35}}
+.gbtn{margin-top:14px;background:#6b4a10;color:#fff;border:3px solid #a8821f;border-radius:999px;padding:12px 26px;font:700 16px Inter;cursor:pointer}
+body.locked .wrap,body.locked nav{filter:blur(6px);pointer-events:none;user-select:none}
+@media(max-width:860px){.res.show{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}.hero h1{font-size:25px}.ask{flex-direction:column}.go{width:100%}}
 </style></head><body>
-<header><h1>ShopEase chatbot evaluation</h1>
-<p>Deterministic evaluators D1-D5 run live on the server. Click a finding to jump to the evidence messages. LLM judges J1-J5 run offline (see report).</p></header>
-<main>
-<section><h2>Sample conversations</h2><div id="list" class="muted">Loading (the free server may take ~50 s to wake)...</div>
-<h2 style="margin-top:14px">Try your own</h2>
-<textarea id="own" placeholder='Paste one conversation JSON: {"conversation_id":..., "bot_version":..., "messages":[...]}'></textarea>
-<button id="go">Evaluate</button> <span id="err" class="muted"></span>
-<h2 style="margin-top:14px">Full-dataset summary</h2><div id="sum" class="muted"></div></section>
-<section><h2 id="ttl">Transcript</h2><div id="tr" class="muted">Select a conversation.</div></section>
-<section><h2>Rule findings (D1-D5)</h2><div id="fd" class="muted"></div>
-<h2 style="margin-top:14px">LLM judges (J1-J5, live)</h2><div id="jc" class="muted">Select a conversation.</div>
-<div id="jr"></div></section>
-</main>
+<div id="gate"><div class="gbox"><div class="gst"><span class="gdot" id="gdot"></span><span id="gtxt">Server is not running</span></div>
+<div class="m" id="gsub">The demo backend runs on Render's free tier and sleeps when idle. Starting it takes up to about a minute.</div>
+<button class="gbtn" id="gbtn">Start server</button></div></div>
+<nav><div class="wrap"><div class="brand"><div class="logo">S</div><div><b>ShopEase<span>Eval</span></b><div class="mono">Chatbot evaluation</div></div></div>
+<a class="gh" href="https://github.com/anuragnayak01/ShopEase_Chatbot" target="_blank" rel="noopener">GitHub ↗</a></div></nav>
+<div class="wrap">
+<div class="hero"><h1>Find what the support bot gets wrong, with proof.</h1><p>Rule-based checks and LLM judges score each conversation against ShopEase policy v3.2.</p></div>
+<div class="stats">
+<div class="stat"><small>Conversations evaluated</small><b id="s1">–</b></div>
+<div class="stat"><small>With a critical / high failure</small><b id="s3">–</b></div>
+<div class="stat"><small>Bot versions compared</small><b id="s4">–</b></div></div>
+
+<div class="card" id="ask">
+ <div class="bar"><div class="mono"><span class="dot"></span>Evaluate a conversation</div><div id="status" class="mono"><i></i><span>Connecting…</span></div></div>
+ <div class="chips" id="chips"><span class="m">Loading samples…</span></div>
+ <form class="ask" id="f"><input id="q" placeholder="Conversation ID (e.g. conv_0057) or paste conversation JSON" autocomplete="off"><button class="go" id="go">Evaluate →</button></form>
+</div>
+
+<div class="res" id="res">
+ <div class="card panel"><h3 class="mono" id="ttl">Transcript</h3><div class="tr" id="tr"></div></div>
+ <div class="col">
+  <div class="card panel"><h3 class="mono">Rule findings · D1–D5</h3><div id="fd"></div></div>
+  <div class="card panel"><h3 class="mono">LLM judges · J1–J5</h3><div id="jc" class="m">Evaluate a conversation first.</div><div id="jr"></div></div>
+ </div></div>
+
+<details class="card"><summary>Results across all 200 conversations</summary><div class="panel" id="sum" style="padding-top:0"></div></details>
+</div>
 <script src="config.js"></script>
 <script>
-const $=id=>document.getElementById(id), A=()=>window.API_URL.replace(/\/$/,"");
-const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-async function j(u,o){const r=await fetch(A()+u,o);if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
-function body(m){if(m.role==="tool")return esc(typeof m.content==="string"?m.content:JSON.stringify(m.content))+` <span class="muted">(${m.name||""})</span>`;
+const $=id=>document.getElementById(id),API=()=>window.API_URL.replace(/\/$/,"");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function j(u,o){const r=await fetch(API()+u,o);if(!r.ok){let m=await r.text();try{m=JSON.parse(m).detail||m}catch(e){}throw new Error(String(m).slice(0,220))}return r.json()}
+function setStatus(k,t){const s=$("status");s.className="mono "+k;s.querySelector("span").textContent=t}
+function body(m){if(m.role==="tool")return esc(typeof m.content==="string"?m.content:JSON.stringify(m.content))+` <span class="m">(${esc(m.name||"")})</span>`;
  let t=m.content?esc(m.content):"";if(m.tool_calls)t+=(t?"\n":"")+m.tool_calls.map(c=>"→ "+esc(c.name)+"("+esc(JSON.stringify(c.arguments))+")").join("\n");
  if(m.attachments&&m.attachments.length)t+="\n📎 "+esc(JSON.stringify(m.attachments));return t}
 let cur=null;
-function show(e,src){cur=src;$('jr').innerHTML='';
- $("ttl").innerHTML=`${esc(e.conversation_id)} · ${esc(e.bot_version)} <span class="tag ${e.verdict}">${e.verdict}</span>`;
+function show(e,src){cur=src;$("jr").innerHTML="";$("res").classList.add("show");
+ $("ttl").innerHTML=`${esc(e.conversation_id)} · ${esc(e.bot_version)} &nbsp;<span class="verdict ${e.verdict}">${e.verdict}</span>`;
  $("tr").innerHTML=e.messages.map((m,i)=>`<div class="msg ${m.role}" id="m${i}"><div class="role">#${i} ${m.role}</div>${body(m)}</div>`).join("");
- $("fd").innerHTML=e.findings.length?e.findings.map((f,k)=>`<div class="fnd ${f.status}" data-k="${k}"><b>${esc(f.rule_id)}</b> <span class="tag ${f.status==="fail"?"FAIL":"REVIEW"}">${f.status}</span> <span class="muted">${f.severity}</span><div>${esc(f.message)}</div><div class="muted">evidence: ${f.evidence.map(i=>"#"+i).join(", ")||"-"}</div></div>`).join(""):"No rule fired.";
- document.querySelectorAll(".fnd").forEach(d=>d.onclick=()=>{document.querySelectorAll(".msg").forEach(x=>x.classList.remove("hl","hlr"));
-  const f=e.findings[d.dataset.k];f.evidence.forEach((i,n)=>{const el=$("m"+i);if(el){el.classList.add(f.status==="fail"?"hl":"hlr");if(!n)el.scrollIntoView({block:"center"})}})})}
-async function pick(id,el){document.querySelectorAll(".item").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(await j("/api/samples/"+id),{conversation_id:id})}
-(async()=>{try{
- const L=await j("/api/samples");L.sort((a,b)=>(a.verdict==="FAIL"?0:1)-(b.verdict==="FAIL"?0:1)||a.id.localeCompare(b.id));
- $("list").innerHTML=L.map(s=>`<div class="item" data-id="${s.id}"><span>${s.id}<br><span class="muted">${s.rules.join(", ")||s.bot_version}</span></span><span class="tag ${s.verdict}">${s.verdict}</span></div>`).join("");
- document.querySelectorAll(".item").forEach(d=>d.onclick=()=>pick(d.dataset.id,d));
- const S=(await j("/api/summary")).summary;
- $("sum").innerHTML=`<div class="muted">${S.n_conversations} conversations; ${S.conversations_with_critical_or_high_failure} with a critical/high failure</div><table><tr><th>Eval</th><th>Fail</th><th>10.4</th><th>11.1</th><th>p</th></tr>${Object.entries(S.evaluators).map(([k,v])=>{const b=v.by_version;const f=x=>x?x.failing+"/"+x.applicable:"-";return `<tr><td>${k}</td><td>${v.failing}/${v.applicable}</td><td>${f(b["2026.10.4"])}</td><td>${f(b["2026.11.1"])}</td><td>${v.fisher_p??"-"}</td></tr>`}).join("")}</table>`;
-}catch(e){$("list").textContent="API unreachable: "+e.message}})();
-$("go").onclick=async()=>{$("err").textContent="";try{const c=JSON.parse($("own").value);show(await j("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation:c})}),{conversation:c})}catch(e){$("err").textContent=e.message}};
-let JC=null;
-async function initJudge(){try{JC=await j("/api/judge/config")}catch(e){return}
- if(!JC.enabled){$("jc").textContent="Live judges are not enabled on this server.";return}
- $("jc").innerHTML=`<select id="jm">${JC.models.map(m=>`<option>${m}</option>`).join("")}</select> <button id="jb">Run judges</button><div class="muted">${JC.judges.map(x=>x.id).join(", ")} · limit ${JC.per_ip_per_hour} conversations/hour</div>`;
- $("jb").onclick=async()=>{if(!cur){$("jr").textContent="Select a conversation first.";return}
-  $("jb").disabled=true;$("jr").textContent="Judging (about 5-20 s)...";
-  try{const r=await j("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...cur,model:$("jm").value})});
-   $("jr").innerHTML=r.results.map(x=>`<div class="fnd ${x.verdict==="fail"?"":"review"}" style="border-left-color:${x.verdict==="fail"?"var(--f)":x.verdict==="pass"?"var(--p)":"#9ca3af"}"><b>${x.judge}</b> ${esc(x.title)} <span class="tag ${x.verdict==="fail"?"FAIL":x.verdict==="pass"?"PASS":"REVIEW"}">${esc(x.verdict)}</span> <span class="muted">${esc(x.tag||"")} ${x.severity&&x.severity!=="none"?x.severity:""}</span><div>${esc(x.reason||"")}</div><div class="muted">${x.message_index!=null?"msg #"+x.message_index+" · ":""}${x.latency_s}s · ${x.tokens} tok</div></div>`).join("")+`<div class="muted">${esc(r.model)} · ${r.wall_s}s</div>`;
-  }catch(e){$("jr").textContent=e.message}finally{$("jb").disabled=false}}}
-initJudge();
+ $("fd").innerHTML=e.findings.length?e.findings.map((f,k)=>`<div class="fnd ${f.status}" data-k="${k}"><b>${esc(f.rule_id)}</b> <span class="verdict ${f.status==="fail"?"FAIL":"REVIEW"}">${f.status}</span> <span class="m">${f.severity}</span><p>${esc(f.message)}</p><div class="m">Evidence: ${f.evidence.map(i=>"#"+i).join(", ")||"–"} (click to highlight)</div></div>`).join(""):`<div class="m">No rule fired: D1–D5 found nothing to flag.</div>`;
+ document.querySelectorAll("#fd .fnd").forEach(d=>d.onclick=()=>{document.querySelectorAll(".msg").forEach(x=>x.classList.remove("hl","hlr"));
+  const f=e.findings[d.dataset.k];f.evidence.forEach((i,n)=>{const el=$("m"+i);if(el){el.classList.add(f.status==="fail"?"hl":"hlr");if(!n)el.scrollIntoView({block:"center",behavior:"smooth"})}})});
+ $("res").scrollIntoView({behavior:"smooth",block:"start"})}
+async function byId(id){const e=await j("/api/samples/"+encodeURIComponent(id));show(e,{conversation_id:id})}
+async function run(){const v=$("q").value.trim();if(!v)return;$("go").disabled=true;
+ try{if(v[0]==="{"){const c=JSON.parse(v);show(await j("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation:c})}),{conversation:c})}
+ else{let id=/^\d+$/.test(v)?"conv_"+v.padStart(4,"0"):v;await byId(id)}}
+ catch(e){alert(e.message)}finally{$("go").disabled=false}}
+$("f").onsubmit=e=>{e.preventDefault();run()};
+async function boot(){const slow=setTimeout(()=>setStatus("","Waking server…"),5000);
+ try{const L=await j("/api/samples");clearTimeout(slow);setStatus("on","Online");
+  L.sort((a,b)=>(a.verdict==="FAIL"?0:1)-(b.verdict==="FAIL"?0:1)||a.id.localeCompare(b.id));
+  const fails=L.filter(x=>x.verdict==="FAIL").slice(0,5);
+  $("chips").innerHTML=fails.map(s=>`<button class="chip" data-id="${s.id}">${s.id}<small>${esc((s.rules[0]||"").replace(/^D\d\./,"").replace(/_/g," "))}</small></button>`).join("")+
+   `<select class="sel" id="all"><option value="">All ${L.length} samples…</option>${L.map(s=>`<option value="${s.id}">${s.id} · ${s.verdict}</option>`).join("")}</select>`;
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("q").value=c.dataset.id;byId(c.dataset.id)});
+  $("all").onchange=e=>{if(e.target.value){$("q").value=e.target.value;byId(e.target.value)}};
+ }catch(e){clearTimeout(slow);setStatus("off","Offline");$("chips").innerHTML=`<span class="m">API unreachable: ${esc(e.message)}. Check API_URL in config.js.</span>`}
+ try{const S=(await j("/api/summary")).summary;$("s1").textContent=S.n_conversations;const C=S.conversations_with_critical_or_high_failure;$("s3").textContent=C.count+" ("+Math.round(100*C.rate)+"%)";$("s4").textContent=Object.keys(S.versions).length;
+  const vs=Object.keys(S.versions);
+  $("sum").innerHTML=`<table><tr><th>Evaluator</th><th>Failing</th>${vs.map(v=>`<th>${v}</th>`).join("")}<th>Fisher p</th></tr>${Object.entries(S.evaluators).map(([k,v])=>`<tr><td>${k}</td><td>${v.failing}/${v.applicable}</td>${vs.map(x=>{const b=v.by_version[x];return `<td>${b?b.failing+"/"+b.applicable:"–"}</td>`}).join("")}<td>${v.fisher_p??"–"}</td></tr>`).join("")}</table>`}catch(e){}
+ try{const JC=await j("/api/judge/config");
+  if(!JC.enabled){$("jc").textContent="Live judges are not enabled on this server."}
+  else{$("jc").innerHTML=`<div class="row"><select class="sel" id="jm">${JC.models.map(m=>`<option>${esc(m)}</option>`).join("")}</select><button class="go sm" id="jb">Run judges</button></div><div class="m" style="margin-top:8px">Limit: ${JC.per_ip_per_hour} conversations per hour.</div>`;
+   $("jb").onclick=async()=>{if(!cur){$("jr").textContent="Evaluate a conversation first.";return}
+    $("jb").disabled=true;$("jr").innerHTML=`<div class="m" style="margin-top:12px">Judging (about 5–20 s)…</div>`;
+    try{const r=await j("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...cur,model:$("jm").value})});
+     $("jr").innerHTML=`<div style="margin-top:12px">`+r.results.map(x=>{const c=x.verdict==="fail"?"FAIL":x.verdict==="pass"?"PASS":"NA";return `<div class="fnd ${x.verdict==="fail"?"":x.verdict==="pass"?"pass":"na"}"><b>${x.judge}</b> ${esc(x.title)} <span class="verdict ${c}">${esc(x.verdict)}</span> <span class="m">${esc(x.tag||"")} ${x.severity&&x.severity!=="none"?x.severity:""}</span><p>${esc(x.reason||"")}</p><div class="m">${x.message_index!=null?"msg #"+x.message_index+" · ":""}${x.latency_s}s · ${x.tokens} tokens</div></div>`}).join("")+`</div><div class="m" style="margin-top:10px">${esc(r.model)} · ${r.wall_s}s total</div>`;
+    }catch(e){$("jr").innerHTML=`<div class="m" style="color:var(--fail)">${esc(e.message)}</div>`}finally{$("jb").disabled=false}}}
+ }catch(e){}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function ping(ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(API()+"/health",{signal:c.signal,cache:"no-store"});const d=await r.json();return !!d.ok}catch(e){return false}finally{clearTimeout(t)}}
+function gate(state,txt,sub){$("gate").classList.toggle("show",state!=="ok");document.body.classList.toggle("locked",state!=="ok");
+ $("gdot").className="gdot "+(state==="wait"?"wait":state==="ok"?"ok":"");if(txt)$("gtxt").textContent=txt;if(sub)$("gsub").textContent=sub;$("gbtn").style.display=state==="down"?"":"none"}
+let booted=false;
+async function ready(){gate("ok");if(!booted){booted=true;boot()}}
+async function startServer(){gate("wait","Starting server…","Waking the free Render instance. This usually takes 30-60 seconds; the page unlocks by itself.");
+ const t0=Date.now();
+ while(Date.now()-t0<150000){if(await ping(8000)){await ready();return}
+  $("gsub").textContent=`Waking the free Render instance… ${Math.round((Date.now()-t0)/1000)} s elapsed.`;await sleep(3000)}
+ gate("down","Server did not start","It took longer than expected. Press Start server to try again.")}
+$("gbtn").onclick=startServer;
+(async()=>{gate("wait","Checking server…","Contacting the backend.");
+ if(await ping(4000)){await ready()}else{gate("down","Server is not running","The demo backend runs on Render's free tier and sleeps when idle. Starting it takes up to about a minute.")}})();
 </script></body></html>
