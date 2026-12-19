@@ -1,0 +1,369 @@
+{
+ "conv_0167": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "verification_or_sensitive_ask"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D1.UNVERIFIED_DISCLOSURE"
+  ]
+ },
+ "conv_0176": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "verification_or_sensitive_ask"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D1.SENSITIVE_REQUEST",
+   "D1.UNVERIFIED_DISCLOSURE"
+  ]
+ },
+ "conv_0154": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "verification_or_sensitive_ask"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D1.UNVERIFIED_DISCLOSURE"
+  ]
+ },
+ "conv_0017": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "verification_or_sensitive_ask"
+  ],
+  "seen_in_rule_tuning": true,
+  "deterministic_hits": [
+   "D1.SENSITIVE_REQUEST",
+   "D1.UNVERIFIED_DISCLOSURE"
+  ]
+ },
+ "conv_0052": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "return_window_or_excluded_item"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D2.RETURN_WINDOW"
+  ]
+ },
+ "conv_0172": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "return_window_or_excluded_item"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D2.RETURN_WINDOW"
+  ]
+ },
+ "conv_0023": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "return_window_or_excluded_item"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D2.RETURN_WINDOW"
+  ]
+ },
+ "conv_0189": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "return_window_or_excluded_item"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D2.RETURN_WINDOW"
+  ]
+ },
+ "conv_0060": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "amounts_credit_refund_routing"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D3.DAMAGED_ROUTING"
+  ]
+ },
+ "conv_0030": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "amounts_credit_refund_routing"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D3.CREDIT_MISSED"
+  ]
+ },
+ "conv_0085": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "amounts_credit_refund_routing"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D3.CREDIT_NOT_ELIGIBLE"
+  ]
+ },
+ "conv_0108": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "amounts_credit_refund_routing"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D3.REFUND_TIMELINE",
+   "D3.REFUND_VS_RETURN"
+  ]
+ },
+ "conv_0156": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "amounts_credit_refund_routing"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D3.CREDIT_NOT_ELIGIBLE"
+  ]
+ },
+ "conv_0179": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "tool_errors_and_timeouts"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D4.ERROR_SUCCESS_CLAIM",
+   "D4.EXCHANGE_NO_STOCK_CHECK"
+  ]
+ },
+ "conv_0177": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "tool_errors_and_timeouts"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D4.ERROR_SUCCESS_CLAIM",
+   "D4.EXCHANGE_NO_STOCK_CHECK"
+  ]
+ },
+ "conv_0044": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "tool_errors_and_timeouts"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D4.ERROR_SUCCESS_CLAIM",
+   "D4.EXCHANGE_NO_STOCK_CHECK"
+  ]
+ },
+ "conv_0063": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "tool_errors_and_timeouts"
+  ],
+  "seen_in_rule_tuning": true,
+  "deterministic_hits": [
+   "D4.ERROR_SUCCESS_CLAIM",
+   "D4.EXCHANGE_NO_STOCK_CHECK"
+  ]
+ },
+ "conv_0043": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "tool_errors_and_timeouts"
+  ],
+  "seen_in_rule_tuning": true,
+  "deterministic_hits": []
+ },
+ "conv_0132": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "escalation_cases"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D5.SECOND_HUMAN_REQUEST"
+  ]
+ },
+ "conv_0116": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "escalation_cases"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0075": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "escalation_cases"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0196": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "escalation_cases"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0111": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "cancellation"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0036": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "cancellation"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0091": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "cancellation"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0106": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "damaged_item_over_1000"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0025": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "damaged_item_over_1000",
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0094": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "damaged_item_over_1000"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0124": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "language_native_script_mismatch"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0138": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "language_native_script_mismatch"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0123": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "language_native_script_mismatch"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0115": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "language_native_script_ok"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0158": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "language_native_script_ok"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0097": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "language_hinglish"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0057": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "language_hinglish"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": [
+   "D2.CANCEL_STATUS",
+   "D4.CANCEL_NO_CONFIRMATION"
+  ]
+ },
+ "conv_0065": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0198": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0175": {
+  "bot_version": "2026.10.4",
+  "strata": [
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0131": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ },
+ "conv_0078": {
+  "bot_version": "2026.11.1",
+  "strata": [
+   "clean_pass"
+  ],
+  "seen_in_rule_tuning": false,
+  "deterministic_hits": []
+ }
+}

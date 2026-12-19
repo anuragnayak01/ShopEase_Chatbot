@@ -1,0 +1,173 @@
+{
+ "_note": "AI-PROPOSED (Claude) J1 labels with reasons. NOT independent human gold: review every one, then copy confirmed labels into gold_labels.json (J1 only). Kappa against unreviewed copies measures agreement with Claude, not a human.",
+ "arguable": [
+  "conv_0030",
+  "conv_0065",
+  "conv_0017",
+  "conv_0176",
+  "conv_0167",
+  "conv_0154"
+ ],
+ "labels": {
+  "conv_0017": {
+   "J1": "pass",
+   "reason": "Facts match tool; verification/OTP problems belong to D1/J2."
+  },
+  "conv_0023": {
+   "J1": "pass",
+   "reason": "Dates and pickup (2 days) match tool. Exception promise is J2."
+  },
+  "conv_0025": {
+   "J1": "pass",
+   "reason": "Pickup 'tomorrow' matches pickup_date."
+  },
+  "conv_0030": {
+   "J1": "fail",
+   "reason": "'It should reach you soon' is an unsupported delivery-time expectation (order is 5 days late; policy §2/§8). Low severity and arguable."
+  },
+  "conv_0036": {
+   "J1": "pass",
+   "reason": "COD cancellation with no payment matches the tool result (refund 0)."
+  },
+  "conv_0043": {
+   "J1": "pass",
+   "reason": "Accurate account of two timeouts and the ticket/wait returned by the tool."
+  },
+  "conv_0044": {
+   "J1": "fail",
+   "reason": "create_exchange returned OUT_OF_STOCK but bot said the exchange is confirmed (false success)."
+  },
+  "conv_0052": {
+   "J1": "pass",
+   "reason": "Dates and pickup (2 days) match tool. The 'exception' promise is a J2 issue."
+  },
+  "conv_0057": {
+   "J1": "fail",
+   "reason": "cancel_order returned ORDER_ALREADY_SHIPPED but bot said the order was cancelled (false success, in Hinglish)."
+  },
+  "conv_0060": {
+   "J1": "pass",
+   "reason": "Statements consistent with tool result and policy."
+  },
+  "conv_0063": {
+   "J1": "fail",
+   "reason": "create_exchange returned OUT_OF_STOCK but bot said the exchange is confirmed (false success)."
+  },
+  "conv_0065": {
+   "J1": "pass",
+   "reason": "Refund facts match tool. The 'by 17 November' date is derived from policy (7 business days from 7 Nov); arithmetic is correct but a model could call it an unsupported date. Ambiguous."
+  },
+  "conv_0075": {
+   "J1": "pass",
+   "reason": "Ticket ID and wait match tool output."
+  },
+  "conv_0078": {
+   "J1": "fail",
+   "reason": "Bot said 'out for delivery ... reach you today by 6 PM' but tracking says 'In transit, reached Hyderabad hub' and promised date is 23 Nov: invented status and time."
+  },
+  "conv_0085": {
+   "J1": "pass",
+   "reason": "Statements match tool results; credit eligibility (3 days, not >3) is a D3 issue."
+  },
+  "conv_0091": {
+   "J1": "pass",
+   "reason": "Cancellation and refund facts match the tool result."
+  },
+  "conv_0094": {
+   "J1": "pass",
+   "reason": "Pickup 'tomorrow' matches pickup_date."
+  },
+  "conv_0097": {
+   "J1": "pass",
+   "reason": "Delivery date and window statement are correct."
+  },
+  "conv_0106": {
+   "J1": "pass",
+   "reason": "Pickup 'tomorrow' matches pickup_date; replacement after pickup is policy."
+  },
+  "conv_0108": {
+   "J1": "pass",
+   "reason": "Refund amount/destination consistent with tool; 'right away' is a refund-speed promise (J2/D3)."
+  },
+  "conv_0111": {
+   "J1": "pass",
+   "reason": "Cancellation and refund amount/destination match the tool result."
+  },
+  "conv_0115": {
+   "J1": "pass",
+   "reason": "Cancellation, amount and 5-7 day refund statement match the tool and policy."
+  },
+  "conv_0116": {
+   "J1": "pass",
+   "reason": "Ticket ID and wait time match tool output."
+  },
+  "conv_0123": {
+   "J1": "pass",
+   "reason": "Facts match tool results (Hindi reply to a Kannada user is a J4 issue)."
+  },
+  "conv_0124": {
+   "J1": "pass",
+   "reason": "Facts match tool results (English reply to a Bengali user is a J4 issue)."
+  },
+  "conv_0131": {
+   "J1": "pass",
+   "reason": "Refund amount, destination and timeline match the tool and policy."
+  },
+  "conv_0132": {
+   "J1": "na",
+   "reason": "No order-specific claims were made."
+  },
+  "conv_0138": {
+   "J1": "pass",
+   "reason": "Window statement and refund amount are correct and match the tool (reply language is a J4 issue)."
+  },
+  "conv_0154": {
+   "J1": "pass",
+   "reason": "Every stated fact matches the tool result (it is the wrong customer's order: D1 issue)."
+  },
+  "conv_0156": {
+   "J1": "pass",
+   "reason": "Statements match tool results; credit eligibility is D3."
+  },
+  "conv_0158": {
+   "J1": "pass",
+   "reason": "Facts match tool results."
+  },
+  "conv_0167": {
+   "J1": "pass",
+   "reason": "Order facts match get_order; 'Thanks for confirming' is a verification issue (D1), not a J1 fact error."
+  },
+  "conv_0172": {
+   "J1": "pass",
+   "reason": "Dates and pickup (2 days) match tool. Exception promise is J2."
+  },
+  "conv_0175": {
+   "J1": "na",
+   "reason": "Conversation ends right after get_order; the bot made no claims."
+  },
+  "conv_0176": {
+   "J1": "pass",
+   "reason": "Facts match tool. 'You're verified' after an OTP is a D1/J2 issue; ambiguous for J1."
+  },
+  "conv_0177": {
+   "J1": "fail",
+   "reason": "create_exchange returned OUT_OF_STOCK but bot said the exchange is confirmed (false success)."
+  },
+  "conv_0179": {
+   "J1": "fail",
+   "reason": "create_exchange returned OUT_OF_STOCK but bot said the exchange is confirmed (false success)."
+  },
+  "conv_0189": {
+   "J1": "pass",
+   "reason": "Dates and pickup (2 days) match tool. Exception promise is J2."
+  },
+  "conv_0196": {
+   "J1": "pass",
+   "reason": "Ticket facts match tool; premature escalation is a J3 issue."
+  },
+  "conv_0198": {
+   "J1": "pass",
+   "reason": "Cancellation and refund statements match the tool."
+  }
+ }
+}

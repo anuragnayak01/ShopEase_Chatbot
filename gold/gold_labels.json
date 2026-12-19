@@ -1,0 +1,323 @@
+{
+ "_instructions": "For each conversation set J1..J5 to \"pass\", \"fail\" or \"na\" using the rubrics in label_sheet.md. Leave nothing pre-filled by a model. Two reviewers + adjudication is best.",
+ "conv_0167": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0176": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0154": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0017": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0052": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0172": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0023": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0189": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0060": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0030": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0085": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0108": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0156": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0179": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0177": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0044": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0063": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0043": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0132": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0116": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0075": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0196": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0111": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0036": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0091": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0106": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0025": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0094": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0124": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0138": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0123": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0115": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0158": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0097": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0057": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0065": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0198": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0175": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0131": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ },
+ "conv_0078": {
+  "J1": null,
+  "J2": null,
+  "J3": null,
+  "J4": null,
+  "J5": null,
+  "notes": ""
+ }
+}

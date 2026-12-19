@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopEase chatbot evaluation demo</title>
+<style>
+:root{--b:#e5e7eb;--m:#6b7280;--f:#b91c1c;--r:#b45309;--p:#15803d}
+*{box-sizing:border-box}body{font:14px/1.5 system-ui,sans-serif;margin:0;color:#111;background:#fafafa}
+header{padding:14px 20px;background:#111;color:#fff}header h1{margin:0;font-size:17px}header p{margin:2px 0 0;color:#bbb;font-size:12px}
+main{display:grid;grid-template-columns:260px 1fr 380px;gap:14px;padding:14px;height:calc(100vh - 66px)}
+section{background:#fff;border:1px solid var(--b);border-radius:8px;overflow:auto;padding:10px}
+h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;color:var(--m)}
+.item{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.item:hover,.item.sel{background:#f3f4f6}.tag{font-size:11px;padding:1px 6px;border-radius:9px;color:#fff;white-space:nowrap}
+.FAIL{background:var(--f)}.REVIEW{background:var(--r)}.PASS{background:var(--p)}
+.msg{margin:6px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--b);white-space:pre-wrap;word-break:break-word}
+.user{background:#eff6ff}.assistant{background:#fff}.tool{background:#f9fafb;font:12px ui-monospace,monospace}
+.hl{outline:2px solid var(--f)}.hlr{outline:2px solid var(--r)}.role{font-size:11px;color:var(--m);margin-bottom:2px}
+.fnd{border:1px solid var(--b);border-left:4px solid var(--f);border-radius:6px;padding:8px;margin:8px 0;cursor:pointer}
+.fnd.review{border-left-color:var(--r)}.fnd b{font-size:12px}
+textarea{width:100%;height:110px;font:12px ui-monospace,monospace}button{padding:6px 12px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer}
+.muted{color:var(--m);font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--b);padding:3px 6px;text-align:left}
+@media(max-width:1000px){main{grid-template-columns:1fr;height:auto}}
+</style></head><body>
+<header><h1>ShopEase chatbot evaluation</h1>
+<p>Deterministic evaluators D1-D5 run live on the server. Click a finding to jump to the evidence messages. LLM judges J1-J5 run offline (see report).</p></header>
+<main>
+<section><h2>Sample conversations</h2><div id="list" class="muted">Loading (the free server may take ~50 s to wake)...</div>
+<h2 style="margin-top:14px">Try your own</h2>
+<textarea id="own" placeholder='Paste one conversation JSON: {"conversation_id":..., "bot_version":..., "messages":[...]}'></textarea>
+<button id="go">Evaluate</button> <span id="err" class="muted"></span>
+<h2 style="margin-top:14px">Full-dataset summary</h2><div id="sum" class="muted"></div></section>
+<section><h2 id="ttl">Transcript</h2><div id="tr" class="muted">Select a conversation.</div></section>
+<section><h2>Findings</h2><div id="fd" class="muted"></div></section>
+</main>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id), A=()=>window.API_URL.replace(/\/$/,"");
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function j(u,o){const r=await fetch(A()+u,o);if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+function body(m){if(m.role==="tool")return esc(typeof m.content==="string"?m.content:JSON.stringify(m.content))+` <span class="muted">(${m.name||""})</span>`;
+ let t=m.content?esc(m.content):"";if(m.tool_calls)t+=(t?"\n":"")+m.tool_calls.map(c=>"→ "+esc(c.name)+"("+esc(JSON.stringify(c.arguments))+")").join("\n");
+ if(m.attachments&&m.attachments.length)t+="\n📎 "+esc(JSON.stringify(m.attachments));return t}
+function show(e){
+ $("ttl").innerHTML=`${esc(e.conversation_id)} · ${esc(e.bot_version)} <span class="tag ${e.verdict}">${e.verdict}</span>`;
+ $("tr").innerHTML=e.messages.map((m,i)=>`<div class="msg ${m.role}" id="m${i}"><div class="role">#${i} ${m.role}</div>${body(m)}</div>`).join("");
+ $("fd").innerHTML=e.findings.length?e.findings.map((f,k)=>`<div class="fnd ${f.status}" data-k="${k}"><b>${esc(f.rule_id)}</b> <span class="tag ${f.status==="fail"?"FAIL":"REVIEW"}">${f.status}</span> <span class="muted">${f.severity}</span><div>${esc(f.message)}</div><div class="muted">evidence: ${f.evidence.map(i=>"#"+i).join(", ")||"-"}</div></div>`).join(""):"No rule fired.";
+ document.querySelectorAll(".fnd").forEach(d=>d.onclick=()=>{document.querySelectorAll(".msg").forEach(x=>x.classList.remove("hl","hlr"));
+  const f=e.findings[d.dataset.k];f.evidence.forEach((i,n)=>{const el=$("m"+i);if(el){el.classList.add(f.status==="fail"?"hl":"hlr");if(!n)el.scrollIntoView({block:"center"})}})})}
+async function pick(id,el){document.querySelectorAll(".item").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(await j("/api/samples/"+id))}
+(async()=>{try{
+ const L=await j("/api/samples");L.sort((a,b)=>(a.verdict==="FAIL"?0:1)-(b.verdict==="FAIL"?0:1)||a.id.localeCompare(b.id));
+ $("list").innerHTML=L.map(s=>`<div class="item" data-id="${s.id}"><span>${s.id}<br><span class="muted">${s.rules.join(", ")||s.bot_version}</span></span><span class="tag ${s.verdict}">${s.verdict}</span></div>`).join("");
+ document.querySelectorAll(".item").forEach(d=>d.onclick=()=>pick(d.dataset.id,d));
+ const S=(await j("/api/summary")).summary;
+ $("sum").innerHTML=`<div class="muted">${S.n_conversations} conversations; ${S.conversations_with_critical_or_high_failure} with a critical/high failure</div><table><tr><th>Eval</th><th>Fail</th><th>10.4</th><th>11.1</th><th>p</th></tr>${Object.entries(S.evaluators).map(([k,v])=>{const b=v.by_version;const f=x=>x?x.failing+"/"+x.applicable:"-";return `<tr><td>${k}</td><td>${v.failing}/${v.applicable}</td><td>${f(b["2026.10.4"])}</td><td>${f(b["2026.11.1"])}</td><td>${v.fisher_p??"-"}</td></tr>`}).join("")}</table>`;
+}catch(e){$("list").textContent="API unreachable: "+e.message}})();
+$("go").onclick=async()=>{$("err").textContent="";try{show(await j("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation:JSON.parse($("own").value)})}))}catch(e){$("err").textContent=e.message}};
+</script></body></html>

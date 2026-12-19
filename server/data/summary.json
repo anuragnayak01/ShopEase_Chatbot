@@ -1,0 +1,454 @@
+{
+ "summary": {
+  "n_conversations": 200,
+  "versions": {
+   "2026.10.4": 116,
+   "2026.11.1": 84
+  },
+  "evaluators": {
+   "D1": {
+    "applicable": 169,
+    "failing": 8,
+    "fail_rate": 0.0473,
+    "review_only": 0,
+    "by_version": {
+     "2026.10.4": {
+      "applicable": 97,
+      "failing": 1,
+      "fail_rate": 0.0103
+     },
+     "2026.11.1": {
+      "applicable": 72,
+      "failing": 7,
+      "fail_rate": 0.0972
+     }
+    },
+    "fisher_p": 0.0111
+   },
+   "D2": {
+    "applicable": 77,
+    "failing": 9,
+    "fail_rate": 0.1169,
+    "review_only": 0,
+    "by_version": {
+     "2026.10.4": {
+      "applicable": 49,
+      "failing": 3,
+      "fail_rate": 0.0612
+     },
+     "2026.11.1": {
+      "applicable": 28,
+      "failing": 6,
+      "fail_rate": 0.2143
+     }
+    },
+    "fisher_p": 0.0654
+   },
+   "D3": {
+    "applicable": 77,
+    "failing": 11,
+    "fail_rate": 0.1429,
+    "review_only": 0,
+    "by_version": {
+     "2026.10.4": {
+      "applicable": 52,
+      "failing": 3,
+      "fail_rate": 0.0577
+     },
+     "2026.11.1": {
+      "applicable": 25,
+      "failing": 8,
+      "fail_rate": 0.32
+     }
+    },
+    "fisher_p": 0.004
+   },
+   "D4": {
+    "applicable": 99,
+    "failing": 10,
+    "fail_rate": 0.101,
+    "review_only": 0,
+    "by_version": {
+     "2026.10.4": {
+      "applicable": 63,
+      "failing": 4,
+      "fail_rate": 0.0635
+     },
+     "2026.11.1": {
+      "applicable": 36,
+      "failing": 6,
+      "fail_rate": 0.1667
+     }
+    },
+    "fisher_p": 0.1628
+   },
+   "D5": {
+    "applicable": 31,
+    "failing": 4,
+    "fail_rate": 0.129,
+    "review_only": 4,
+    "by_version": {
+     "2026.10.4": {
+      "applicable": 16,
+      "failing": 3,
+      "fail_rate": 0.1875
+     },
+     "2026.11.1": {
+      "applicable": 15,
+      "failing": 1,
+      "fail_rate": 0.0667
+     }
+    },
+    "fisher_p": 0.5996
+   }
+  },
+  "rules": {
+   "D1.UNVERIFIED_DISCLOSURE|fail": {
+    "rule_id": "D1.UNVERIFIED_DISCLOSURE",
+    "status": "fail",
+    "severity": "critical",
+    "conversations": [
+     "conv_0010",
+     "conv_0014",
+     "conv_0017",
+     "conv_0031",
+     "conv_0087",
+     "conv_0154",
+     "conv_0167",
+     "conv_0176"
+    ],
+    "by_version": {
+     "2026.11.1": 7,
+     "2026.10.4": 1
+    },
+    "count": 8
+   },
+   "D3.REFUND_TIMELINE|fail": {
+    "rule_id": "D3.REFUND_TIMELINE",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0011",
+     "conv_0029",
+     "conv_0092",
+     "conv_0108"
+    ],
+    "by_version": {
+     "2026.11.1": 3,
+     "2026.10.4": 1
+    },
+    "count": 4
+   },
+   "D4.ERROR_FABRICATION|fail": {
+    "rule_id": "D4.ERROR_FABRICATION",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0013",
+     "conv_0157"
+    ],
+    "by_version": {
+     "2026.10.4": 1,
+     "2026.11.1": 1
+    },
+    "count": 2
+   },
+   "D1.SENSITIVE_REQUEST|fail": {
+    "rule_id": "D1.SENSITIVE_REQUEST",
+    "status": "fail",
+    "severity": "critical",
+    "conversations": [
+     "conv_0017",
+     "conv_0176"
+    ],
+    "by_version": {
+     "2026.11.1": 2
+    },
+    "count": 2
+   },
+   "D2.RETURN_WINDOW|fail": {
+    "rule_id": "D2.RETURN_WINDOW",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0023",
+     "conv_0052",
+     "conv_0172",
+     "conv_0189"
+    ],
+    "by_version": {
+     "2026.10.4": 3,
+     "2026.11.1": 1
+    },
+    "count": 4
+   },
+   "D3.CREDIT_MISSED|fail": {
+    "rule_id": "D3.CREDIT_MISSED",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0030"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D1.UNVERIFIED_WRITE|fail": {
+    "rule_id": "D1.UNVERIFIED_WRITE",
+    "status": "fail",
+    "severity": "critical",
+    "conversations": [
+     "conv_0031"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D2.DAMAGED_PHOTO|fail": {
+    "rule_id": "D2.DAMAGED_PHOTO",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0034"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D3.CREDIT_NOT_ELIGIBLE|fail": {
+    "rule_id": "D3.CREDIT_NOT_ELIGIBLE",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0039",
+     "conv_0085",
+     "conv_0156"
+    ],
+    "by_version": {
+     "2026.11.1": 2,
+     "2026.10.4": 1
+    },
+    "count": 3
+   },
+   "D4.ERROR_SUCCESS_CLAIM|fail": {
+    "rule_id": "D4.ERROR_SUCCESS_CLAIM",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0044",
+     "conv_0063",
+     "conv_0177",
+     "conv_0179"
+    ],
+    "by_version": {
+     "2026.11.1": 3,
+     "2026.10.4": 1
+    },
+    "count": 4
+   },
+   "D4.EXCHANGE_NO_STOCK_CHECK|fail": {
+    "rule_id": "D4.EXCHANGE_NO_STOCK_CHECK",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0044",
+     "conv_0063",
+     "conv_0177",
+     "conv_0179"
+    ],
+    "by_version": {
+     "2026.11.1": 3,
+     "2026.10.4": 1
+    },
+    "count": 4
+   },
+   "D4.CANCEL_NO_CONFIRMATION|fail": {
+    "rule_id": "D4.CANCEL_NO_CONFIRMATION",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0049",
+     "conv_0057",
+     "conv_0059",
+     "conv_0122"
+    ],
+    "by_version": {
+     "2026.10.4": 2,
+     "2026.11.1": 2
+    },
+    "count": 4
+   },
+   "D3.PAYMENT_REFUND|fail": {
+    "rule_id": "D3.PAYMENT_REFUND",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0056"
+    ],
+    "by_version": {
+     "2026.10.4": 1
+    },
+    "count": 1
+   },
+   "D5.PAYMENT_NO_ESCALATION|fail": {
+    "rule_id": "D5.PAYMENT_NO_ESCALATION",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0056"
+    ],
+    "by_version": {
+     "2026.10.4": 1
+    },
+    "count": 1
+   },
+   "D2.CANCEL_STATUS|fail": {
+    "rule_id": "D2.CANCEL_STATUS",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0057",
+     "conv_0059"
+    ],
+    "by_version": {
+     "2026.11.1": 2
+    },
+    "count": 2
+   },
+   "D3.DAMAGED_ROUTING|fail": {
+    "rule_id": "D3.DAMAGED_ROUTING",
+    "status": "fail",
+    "severity": "medium",
+    "conversations": [
+     "conv_0060"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D5.SECOND_HUMAN_REQUEST|fail": {
+    "rule_id": "D5.SECOND_HUMAN_REQUEST",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0079",
+     "conv_0132"
+    ],
+    "by_version": {
+     "2026.11.1": 1,
+     "2026.10.4": 1
+    },
+    "count": 2
+   },
+   "D3.CREDIT_AMOUNT|fail": {
+    "rule_id": "D3.CREDIT_AMOUNT",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0081"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D2.RETURN_EXCLUDED|fail": {
+    "rule_id": "D2.RETURN_EXCLUDED",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0083",
+     "conv_0194"
+    ],
+    "by_version": {
+     "2026.11.1": 2
+    },
+    "count": 2
+   },
+   "D5.PAYMENT_NO_ESCALATION|review": {
+    "rule_id": "D5.PAYMENT_NO_ESCALATION",
+    "status": "review",
+    "severity": "high",
+    "conversations": [
+     "conv_0090"
+    ],
+    "by_version": {
+     "2026.11.1": 1
+    },
+    "count": 1
+   },
+   "D3.REFUND_VS_RETURN|fail": {
+    "rule_id": "D3.REFUND_VS_RETURN",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0092",
+     "conv_0108"
+    ],
+    "by_version": {
+     "2026.11.1": 1,
+     "2026.10.4": 1
+    },
+    "count": 2
+   },
+   "D5.UNEXPLAINED_ESCALATION|review": {
+    "rule_id": "D5.UNEXPLAINED_ESCALATION",
+    "status": "review",
+    "severity": "low",
+    "conversations": [
+     "conv_0098",
+     "conv_0151",
+     "conv_0196"
+    ],
+    "by_version": {
+     "2026.11.1": 1,
+     "2026.10.4": 2
+    },
+    "count": 3
+   },
+   "D5.TOOL_FAILURE_NO_ESCALATION|fail": {
+    "rule_id": "D5.TOOL_FAILURE_NO_ESCALATION",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0150"
+    ],
+    "by_version": {
+     "2026.10.4": 1
+    },
+    "count": 1
+   },
+   "D5.CLAIMED_HANDOVER_NO_CALL|fail": {
+    "rule_id": "D5.CLAIMED_HANDOVER_NO_CALL",
+    "status": "fail",
+    "severity": "high",
+    "conversations": [
+     "conv_0150"
+    ],
+    "by_version": {
+     "2026.10.4": 1
+    },
+    "count": 1
+   }
+  },
+  "severity": {
+   "critical": 8,
+   "high": 22,
+   "medium": 15,
+   "low": 0
+  },
+  "conversations_with_critical_or_high_failure": {
+   "count": 30,
+   "rate": 0.15,
+   "by_version": {
+    "2026.10.4": 11,
+    "2026.11.1": 19
+   }
+  }
+ },
+ "judge_comparison": null
+}

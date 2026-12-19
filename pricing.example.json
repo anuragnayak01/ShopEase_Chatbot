@@ -1,0 +1,14 @@
+{
+ "anthropic:<model>": {
+  "input_per_mtok": null,
+  "output_per_mtok": null
+ },
+ "openai:<model>": {
+  "input_per_mtok": null,
+  "output_per_mtok": null
+ },
+ "gemini:<model>": {
+  "input_per_mtok": null,
+  "output_per_mtok": null
+ }
+}
