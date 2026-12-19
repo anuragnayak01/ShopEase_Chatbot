@@ -20,8 +20,15 @@ MAX_MSGS = 200
 MAX_BYTES = 200_000
 
 app = FastAPI(title="ShopEase eval demo", version="1.0")
-origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["*"])
+origins = [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+# also accept any *.vercel.app preview/production URL unless ALLOWED_ORIGINS is "*"
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=r"https://[a-z0-9-]+\.vercel\.app",
+                   allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
+
+
+@app.get("/")
+def root():
+    return {"service": "shopease-eval-api", "ok": True}
 
 SAMPLES = {}
 for line in (DATA / "demo.jsonl").read_text(encoding="utf-8").splitlines():
