@@ -141,9 +141,11 @@ async function ready(){gate("ok");if(!booted){booted=true;boot()}}
 async function startServer(){gate("wait","Starting server…","Waking the free Render instance. This usually takes 30-60 seconds; the page unlocks by itself.");
  const t0=Date.now();
  while(Date.now()-t0<150000){if(await ping(8000)){await ready();return}
+  if(await corsBlocked()){gate("down","Server is up, but blocked by CORS",`In Render, set ALLOWED_ORIGINS to ${location.origin} (no trailing slash) or *, then redeploy.`);return}
   $("gsub").textContent=`Waking the free Render instance… ${Math.round((Date.now()-t0)/1000)} s elapsed.`;await sleep(3000)}
  gate("down","Server did not start","It took longer than expected. Press Start server to try again.")}
 $("gbtn").onclick=startServer;
+async function corsBlocked(){try{await fetch(API()+"/health",{mode:"no-cors",cache:"no-store"});return true}catch(e){return false}}
 (async()=>{gate("wait","Checking server…","Contacting the backend.");
- if(await ping(4000)){await ready()}else{gate("down","Server is not running","The demo backend runs on Render's free tier and sleeps when idle. Starting it takes up to about a minute.")}})();
+ if(await ping(4000)){await ready()}else if(await corsBlocked()){gate("down","Server is up, but blocked by CORS",`In Render, set ALLOWED_ORIGINS to ${location.origin} (no trailing slash) or *, then redeploy.`);$("gbtn").style.display="none"}else{gate("down","Server is not running","The demo backend runs on Render's free tier and sleeps when idle. Starting it takes up to about a minute.")}})();
 </script></body></html>
