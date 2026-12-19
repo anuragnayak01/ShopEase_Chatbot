@@ -11,3 +11,11 @@ services:
         value: 3.12.10
       - key: ALLOWED_ORIGINS
         value: "*"   # after deploying the frontend, set to your Vercel URL
+      - key: GROQ_API_KEY
+        sync: false   # paste your (rotated) key in the Render dashboard; never commit it
+      - key: JUDGE_PER_IP_PER_HOUR
+        value: "6"
+      - key: JUDGE_DAILY_CALLS
+        value: "300"
+      - key: JUDGE_MIN_INTERVAL_S
+        value: "2"

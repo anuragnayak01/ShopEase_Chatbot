@@ -66,3 +66,5 @@ evidence), `summary.json`, `judge_<model>.jsonl`.
 Backend (`server/`, deterministic D1-D5 only, no keys): Render > New > Blueprint (uses `render.yaml`), or Web Service with build `pip install -r requirements-server.txt` and start `uvicorn server.app:app --host 0.0.0.0 --port $PORT`.
 Frontend (`frontend/`, static): edit `frontend/config.js` to the Render URL, then Vercel > Add New Project > set Root Directory to `frontend`, Framework "Other". Afterwards set Render env `ALLOWED_ORIGINS` to the Vercel URL.
 Local: `uvicorn server.app:app --port 8000` and open `frontend/index.html`.
+
+**Live judges on the demo:** set `GROQ_API_KEY` in the Render dashboard (Environment). Optional: `JUDGE_MODELS` (comma-separated allow-list), `JUDGE_PER_IP_PER_HOUR` (default 6), `JUDGE_DAILY_CALLS` (default 300), `JUDGE_MIN_INTERVAL_S` (default 2 in render.yaml). The key never reaches the browser.

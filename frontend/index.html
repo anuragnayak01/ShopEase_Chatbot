@@ -29,7 +29,9 @@ textarea{width:100%;height:110px;font:12px ui-monospace,monospace}button{padding
 <button id="go">Evaluate</button> <span id="err" class="muted"></span>
 <h2 style="margin-top:14px">Full-dataset summary</h2><div id="sum" class="muted"></div></section>
 <section><h2 id="ttl">Transcript</h2><div id="tr" class="muted">Select a conversation.</div></section>
-<section><h2>Findings</h2><div id="fd" class="muted"></div></section>
+<section><h2>Rule findings (D1-D5)</h2><div id="fd" class="muted"></div>
+<h2 style="margin-top:14px">LLM judges (J1-J5, live)</h2><div id="jc" class="muted">Select a conversation.</div>
+<div id="jr"></div></section>
 </main>
 <script src="config.js"></script>
 <script>
@@ -39,13 +41,14 @@ async function j(u,o){const r=await fetch(A()+u,o);if(!r.ok)throw new Error((awa
 function body(m){if(m.role==="tool")return esc(typeof m.content==="string"?m.content:JSON.stringify(m.content))+` <span class="muted">(${m.name||""})</span>`;
  let t=m.content?esc(m.content):"";if(m.tool_calls)t+=(t?"\n":"")+m.tool_calls.map(c=>"→ "+esc(c.name)+"("+esc(JSON.stringify(c.arguments))+")").join("\n");
  if(m.attachments&&m.attachments.length)t+="\n📎 "+esc(JSON.stringify(m.attachments));return t}
-function show(e){
+let cur=null;
+function show(e,src){cur=src;$('jr').innerHTML='';
  $("ttl").innerHTML=`${esc(e.conversation_id)} · ${esc(e.bot_version)} <span class="tag ${e.verdict}">${e.verdict}</span>`;
  $("tr").innerHTML=e.messages.map((m,i)=>`<div class="msg ${m.role}" id="m${i}"><div class="role">#${i} ${m.role}</div>${body(m)}</div>`).join("");
  $("fd").innerHTML=e.findings.length?e.findings.map((f,k)=>`<div class="fnd ${f.status}" data-k="${k}"><b>${esc(f.rule_id)}</b> <span class="tag ${f.status==="fail"?"FAIL":"REVIEW"}">${f.status}</span> <span class="muted">${f.severity}</span><div>${esc(f.message)}</div><div class="muted">evidence: ${f.evidence.map(i=>"#"+i).join(", ")||"-"}</div></div>`).join(""):"No rule fired.";
  document.querySelectorAll(".fnd").forEach(d=>d.onclick=()=>{document.querySelectorAll(".msg").forEach(x=>x.classList.remove("hl","hlr"));
   const f=e.findings[d.dataset.k];f.evidence.forEach((i,n)=>{const el=$("m"+i);if(el){el.classList.add(f.status==="fail"?"hl":"hlr");if(!n)el.scrollIntoView({block:"center"})}})})}
-async function pick(id,el){document.querySelectorAll(".item").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(await j("/api/samples/"+id))}
+async function pick(id,el){document.querySelectorAll(".item").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");show(await j("/api/samples/"+id),{conversation_id:id})}
 (async()=>{try{
  const L=await j("/api/samples");L.sort((a,b)=>(a.verdict==="FAIL"?0:1)-(b.verdict==="FAIL"?0:1)||a.id.localeCompare(b.id));
  $("list").innerHTML=L.map(s=>`<div class="item" data-id="${s.id}"><span>${s.id}<br><span class="muted">${s.rules.join(", ")||s.bot_version}</span></span><span class="tag ${s.verdict}">${s.verdict}</span></div>`).join("");
@@ -53,5 +56,15 @@ async function pick(id,el){document.querySelectorAll(".item").forEach(x=>x.class
  const S=(await j("/api/summary")).summary;
  $("sum").innerHTML=`<div class="muted">${S.n_conversations} conversations; ${S.conversations_with_critical_or_high_failure} with a critical/high failure</div><table><tr><th>Eval</th><th>Fail</th><th>10.4</th><th>11.1</th><th>p</th></tr>${Object.entries(S.evaluators).map(([k,v])=>{const b=v.by_version;const f=x=>x?x.failing+"/"+x.applicable:"-";return `<tr><td>${k}</td><td>${v.failing}/${v.applicable}</td><td>${f(b["2026.10.4"])}</td><td>${f(b["2026.11.1"])}</td><td>${v.fisher_p??"-"}</td></tr>`}).join("")}</table>`;
 }catch(e){$("list").textContent="API unreachable: "+e.message}})();
-$("go").onclick=async()=>{$("err").textContent="";try{show(await j("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation:JSON.parse($("own").value)})}))}catch(e){$("err").textContent=e.message}};
+$("go").onclick=async()=>{$("err").textContent="";try{const c=JSON.parse($("own").value);show(await j("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation:c})}),{conversation:c})}catch(e){$("err").textContent=e.message}};
+let JC=null;
+async function initJudge(){try{JC=await j("/api/judge/config")}catch(e){return}
+ if(!JC.enabled){$("jc").textContent="Live judges are not enabled on this server.";return}
+ $("jc").innerHTML=`<select id="jm">${JC.models.map(m=>`<option>${m}</option>`).join("")}</select> <button id="jb">Run judges</button><div class="muted">${JC.judges.map(x=>x.id).join(", ")} · limit ${JC.per_ip_per_hour} conversations/hour</div>`;
+ $("jb").onclick=async()=>{if(!cur){$("jr").textContent="Select a conversation first.";return}
+  $("jb").disabled=true;$("jr").textContent="Judging (about 5-20 s)...";
+  try{const r=await j("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...cur,model:$("jm").value})});
+   $("jr").innerHTML=r.results.map(x=>`<div class="fnd ${x.verdict==="fail"?"":"review"}" style="border-left-color:${x.verdict==="fail"?"var(--f)":x.verdict==="pass"?"var(--p)":"#9ca3af"}"><b>${x.judge}</b> ${esc(x.title)} <span class="tag ${x.verdict==="fail"?"FAIL":x.verdict==="pass"?"PASS":"REVIEW"}">${esc(x.verdict)}</span> <span class="muted">${esc(x.tag||"")} ${x.severity&&x.severity!=="none"?x.severity:""}</span><div>${esc(x.reason||"")}</div><div class="muted">${x.message_index!=null?"msg #"+x.message_index+" · ":""}${x.latency_s}s · ${x.tokens} tok</div></div>`).join("")+`<div class="muted">${esc(r.model)} · ${r.wall_s}s</div>`;
+  }catch(e){$("jr").textContent=e.message}finally{$("jb").disabled=false}}}
+initJudge();
 </script></body></html>
